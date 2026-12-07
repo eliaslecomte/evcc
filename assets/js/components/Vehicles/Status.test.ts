@@ -67,6 +67,24 @@ describe("basics", () => {
   });
 });
 
+describe("feed-in priority", () => {
+  test.each([
+    { smartFeedInPriorityActive: true },
+    { smartFeedInPriorityNextStart: "2030-01-01T12:00:00Z" },
+  ])("hides immediately when disabled: %o", async (status) => {
+    const wrapper = mount(Status, {
+      props: { smartFeedInPriorityLimit: 0.1, currency: CURRENCY.EUR, ...status },
+    });
+    const selector = "[data-testid=vehicle-status-smartfeedinpriority]";
+    expect(wrapper.find(selector).exists()).toBe(true);
+
+    await wrapper.setProps({ smartFeedInPriorityLimit: null });
+
+    expect(wrapper.find(selector).exists()).toBe(false);
+    wrapper.unmount();
+  });
+});
+
 describe("min charge", () => {
   test("active when minSocNotReached is true", () => {
     expectEntries(

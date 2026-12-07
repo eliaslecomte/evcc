@@ -138,7 +138,7 @@ export default defineComponent({
 		alwaysCharge: String as PropType<ALWAYS_CHARGE>,
 		smartFeedInPriorityActive: Boolean,
 		smartFeedInPriorityDisabled: Boolean,
-		smartFeedInPriorityLimit: { type: Number, default: null },
+		smartFeedInPriorityLimit: { type: Number as PropType<number | null>, default: null },
 		smartFeedInPriorityNextStart: String,
 		suggestion: Object as PropType<LoadpointSuggestion | null>,
 		tariffCo2: { type: Number, default: 0 },
@@ -216,7 +216,7 @@ export default defineComponent({
 			return this.fmtPricePerKWh(this.tariffFeedIn, this.currency, true);
 		},
 		smartFeedInPriorityLimitFmt() {
-			return this.fmtPricePerKWh(this.smartFeedInPriorityLimit, this.currency, true);
+			return this.fmtPricePerKWh(this.smartFeedInPriorityLimit ?? 0, this.currency, true);
 		},
 		chargerStatusType(): string | undefined {
 			if (this.statusOverrideActive && this.statusOverride) {
@@ -368,7 +368,9 @@ export default defineComponent({
 				},
 				{
 					id: "smartFeedInPriority",
-					visible: this.smartFeedInPriorityActive || this.smartFeedInPriorityNextStart,
+					visible:
+						this.smartFeedInPriorityLimit !== null &&
+						(this.smartFeedInPriorityActive || this.smartFeedInPriorityNextStart),
 					tooltipContent: this.getSmartFeedInPriorityTooltip(),
 					iconComponent: SunPauseIcon,
 					itemClass: this.smartFeedInPriorityDisabled

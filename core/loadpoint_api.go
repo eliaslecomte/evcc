@@ -1121,6 +1121,7 @@ func (lp *Loadpoint) setSmartFeedInPriorityLimit(val *float64) {
 
 		lp.settings.SetFloatPtr(keys.SmartFeedInPriorityLimit, val)
 		lp.publish(keys.SmartFeedInPriorityLimit, val)
+		lp.requestUpdate()
 	}
 }
 
